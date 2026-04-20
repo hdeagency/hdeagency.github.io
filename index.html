@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HDE Agency — Natalia Castillo</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --ink: #0f0e0c;
+    --ink-2: #1c1a17;
+    --ink-3: #2a2722;
+    --cream: #f5f0e8;
+    --warm-white: #faf8f4;
+    --beige: #e8e0d4;
+    --beige-2: #d4c9b8;
+    --blush: #e8c4c4;
+    --blush-light: #f0d8d8;
+    --blush-pale: #f7eeee;
+    --gray-mid: #8a8278;
+    --gray-light: #c4bdb4;
+    --gold: #b8a882;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--cream);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  ::selection { background: var(--blush); color: var(--ink); }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.4rem 3rem;
+    background: rgba(15, 14, 12, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid rgba(232, 196, 196, 0.12);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--blush-light);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.4rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.65rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gray-light);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--blush-light); }
+
+  .nav-cta {
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: var(--blush-light);
+    padding: 0.6rem 1.4rem;
+    text-decoration: none;
+    transition: background 0.3s;
+  }
+
+  .nav-cta:hover { background: var(--cream); }
+
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 8rem 4rem 8rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.6rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--blush);
+    margin-bottom: 1.8rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    animation: fadeUp 1s ease 0.1s both;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 2rem;
+    height: 0.5px;
+    background: var(--blush);
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--warm-white);
+    margin-bottom: 0.4rem;
+    animation: fadeUp 1s ease 0.25s both;
+  }
+
+  .hero-name em { font-style: italic; color: var(--blush-light); }
+
+  .hero-agency {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--gold);
+    margin-bottom: 2.5rem;
+    letter-spacing: 0.04em;
+    animation: fadeUp 1s ease 0.35s both;
+  }
+
+  .hero-desc {
+    font-size: 0.78rem;
+    line-height: 1.9;
+    color: var(--gray-light);
+    max-width: 28rem;
+    margin-bottom: 3rem;
+    letter-spacing: 0.04em;
+    animation: fadeUp 1s ease 0.5s both;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    animation: fadeUp 1s ease 0.65s both;
+  }
+
+  .btn-primary {
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: var(--cream);
+    padding: 1rem 2.2rem;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.3s, transform 0.2s;
+  }
+
+  .btn-primary:hover { background: var(--blush-light); transform: translateY(-1px); }
+
+  .btn-secondary {
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gray-light);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    transition: color 0.3s;
+  }
+
+  .btn-secondary::after { content: '→'; transition: transform 0.3s; }
+  .btn-secondary:hover { color: var(--blush-light); }
+  .btn-secondary:hover::after { transform: translateX(4px); }
+
+  .hero-right { position: relative; overflow: hidden; }
+
+  .hero-image-area {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #2a2320 0%, #1a1614 50%, #0f0e0c 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-photo {
+    width: 65%;
+    height: 80%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .hero-image-placeholder {
+    width: 65%;
+    height: 80%;
+    border: 0.5px solid rgba(232, 196, 196, 0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .hero-img-label {
+    font-size: 0.58rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(232, 196, 196, 0.35);
+  }
+
+  .hero-stats-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 0.5px solid rgba(232, 196, 196, 0.1);
+    z-index: 3;
+  }
+
+  .stat-cell {
+    padding: 1.6rem 2rem;
+    border-right: 0.5px solid rgba(232, 196, 196, 0.1);
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .stat-cell:last-child { border-right: none; }
+  .stat-cell:nth-child(1) { animation-delay: 0.2s; }
+  .stat-cell:nth-child(2) { animation-delay: 0.35s; }
+  .stat-cell:nth-child(3) { animation-delay: 0.5s; }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--blush-light);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+
+  .stat-label {
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+  }
+
+  .marquee-strip {
+    border-top: 0.5px solid rgba(232, 196, 196, 0.1);
+    border-bottom: 0.5px solid rgba(232, 196, 196, 0.1);
+    padding: 1rem 0;
+    overflow: hidden;
+    background: var(--ink-2);
+  }
+
+  .marquee-inner {
+    display: flex;
+    gap: 3rem;
+    animation: marquee 22s linear infinite;
+    white-space: nowrap;
+    width: max-content;
+  }
+
+  .marquee-item {
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+  }
+
+  .marquee-dot {
+    width: 3px;
+    height: 3px;
+    background: var(--blush);
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: inline-block;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  section { padding: 7rem 0; }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 3rem;
+  }
+
+  .section-label {
+    font-size: 0.58rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--blush);
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 1.5rem;
+    height: 0.5px;
+    background: var(--blush);
+  }
+
+  .section-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--warm-white);
+    margin-bottom: 1.5rem;
+  }
+
+  .section-heading em { font-style: italic; color: var(--blush-light); }
+
+  .about-section { background: var(--ink-2); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .about-image-frame {
+    aspect-ratio: 3/4;
+    border: 0.5px solid rgba(232, 196, 196, 0.15);
+    position: relative;
+    background: var(--ink-3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .about-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .frame-corner {
+    position: absolute;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-color: rgba(232, 196, 196, 0.25);
+    border-style: solid;
+    z-index: 2;
+  }
+
+  .frame-corner.tl { top: 0.8rem; left: 0.8rem; border-width: 0.5px 0 0 0.5px; }
+  .frame-corner.tr { top: 0.8rem; right: 0.8rem; border-width: 0.5px 0.5px 0 0; }
+  .frame-corner.bl { bottom: 0.8rem; left: 0.8rem; border-width: 0 0 0.5px 0.5px; }
+  .frame-corner.br { bottom: 0.8rem; right: 0.8rem; border-width: 0 0.5px 0.5px 0; }
+
+  .img-placeholder-text {
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    color: rgba(232, 196, 196, 0.2);
+    text-transform: uppercase;
+  }
+
+  .about-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--blush-light);
+    margin-bottom: 2rem;
+    line-height: 1.6;
+  }
+
+  .about-text {
+    font-size: 0.8rem;
+    line-height: 2;
+    color: var(--gray-light);
+    margin-bottom: 2rem;
+    letter-spacing: 0.02em;
+  }
+
+  .credential-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .credential-item {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    font-size: 0.72rem;
+    color: var(--gray-light);
+    letter-spacing: 0.04em;
+  }
+
+  .credential-item::before { content: '—'; color: var(--blush); flex-shrink: 0; }
+
+  .social-row { display: flex; gap: 1.4rem; align-items: center; flex-wrap: wrap; }
+
+  .social-link {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+    text-decoration: none;
+    padding-bottom: 2px;
+    border-bottom: 0.5px solid transparent;
+    transition: color 0.3s, border-color 0.3s;
+  }
+
+  .social-link:hover { color: var(--blush-light); border-color: var(--blush); }
+
+  .brands-section { background: var(--ink); }
+
+  .brands-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 1px;
+    border: 0.5px solid rgba(232, 196, 196, 0.1);
+    margin-top: 3rem;
+  }
+
+  .brand-cell {
+    padding: 1.8rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0.5px solid rgba(232, 196, 196, 0.06);
+    transition: background 0.3s;
+  }
+
+  .brand-cell:hover { background: rgba(232, 196, 196, 0.04); }
+
+  .brand-name {
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+    text-align: center;
+    transition: color 0.3s;
+  }
+
+  .brand-cell:hover .brand-name { color: var(--blush-light); }
+
+  .services-section { background: var(--ink-2); }
+
+  .services-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: end;
+    margin-bottom: 4rem;
+  }
+
+  .services-intro {
+    font-size: 0.78rem;
+    line-height: 1.9;
+    color: var(--gray-light);
+    letter-spacing: 0.02em;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(232, 196, 196, 0.08);
+  }
+
+  .service-card {
+    background: var(--ink-2);
+    padding: 2.5rem 2rem;
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--blush);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+
+  .service-card:hover { background: rgba(232, 196, 196, 0.03); }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: rgba(232, 196, 196, 0.12);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+
+  .service-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--warm-white);
+    margin-bottom: 1rem;
+    line-height: 1.3;
+  }
+
+  .service-desc {
+    font-size: 0.72rem;
+    line-height: 1.9;
+    color: var(--gray-mid);
+    letter-spacing: 0.02em;
+  }
+
+  .service-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+
+  .tag {
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--blush);
+    border: 0.5px solid rgba(232, 196, 196, 0.2);
+    padding: 0.3rem 0.7rem;
+  }
+
+  .work-section { background: var(--ink); }
+
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .work-card {
+    position: relative;
+    aspect-ratio: 4/3;
+    background: var(--ink-3);
+    overflow: hidden;
+    cursor: pointer;
+    border: 0.5px solid rgba(232, 196, 196, 0.06);
+    text-decoration: none;
+    display: block;
+  }
+
+  .work-card-large { grid-column: span 2; aspect-ratio: 21/9; }
+
+  .work-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(15,14,12,0.9) 0%, transparent 60%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2rem;
+    transition: background 0.4s;
+  }
+
+  .work-card:hover .work-card-overlay {
+    background: linear-gradient(to top, rgba(15,14,12,0.95) 0%, rgba(15,14,12,0.3) 100%);
+  }
+
+  .work-card-bg {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .work-card-bg-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    font-weight: 300;
+    color: rgba(232, 196, 196, 0.04);
+    letter-spacing: 0.1em;
+    text-align: center;
+    line-height: 1;
+    pointer-events: none;
+    transition: opacity 0.4s;
+  }
+
+  .work-card:hover .work-card-bg-text { opacity: 0; }
+
+  .work-card-cat {
+    font-size: 0.55rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--blush);
+    margin-bottom: 0.5rem;
+  }
+
+  .work-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--warm-white);
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+
+  .work-card-sub {
+    font-size: 0.65rem;
+    color: var(--gray-mid);
+    letter-spacing: 0.06em;
+    transform: translateY(8px);
+    opacity: 0;
+    transition: all 0.3s;
+  }
+
+  .work-card:hover .work-card-sub { transform: translateY(0); opacity: 1; }
+
+  .stats-section { background: var(--blush-pale); padding: 5rem 0; }
+
+  .stats-inner {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border: 0.5px solid rgba(15, 14, 12, 0.1);
+  }
+
+  .stat-block {
+    padding: 3rem 2rem;
+    border-right: 0.5px solid rgba(15, 14, 12, 0.08);
+    text-align: center;
+  }
+
+  .stat-block:last-child { border-right: none; }
+
+  .stat-big {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 0.6rem;
+  }
+
+  .stat-big em { font-style: italic; color: #8a5a5a; }
+
+  .stat-desc {
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(15, 14, 12, 0.5);
+    line-height: 1.6;
+  }
+
+  .contact-section { background: var(--ink-2); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .contact-tagline {
+    font-size: 0.78rem;
+    line-height: 2;
+    color: var(--gray-light);
+    margin-bottom: 3rem;
+    letter-spacing: 0.02em;
+  }
+
+  .contact-details { display: flex; flex-direction: column; gap: 1.2rem; }
+
+  .contact-row {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 0.5px solid rgba(232, 196, 196, 0.08);
+  }
+
+  .contact-row-label {
+    font-size: 0.58rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+    min-width: 5rem;
+    flex-shrink: 0;
+  }
+
+  .contact-row-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: var(--blush-light);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .contact-row-val:hover { color: var(--cream); }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+
+  .form-field { display: flex; flex-direction: column; gap: 0.5rem; }
+
+  .form-label {
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+  }
+
+  .form-input {
+    background: transparent;
+    border: none;
+    border-bottom: 0.5px solid rgba(232, 196, 196, 0.2);
+    padding: 0.8rem 0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 300;
+    color: var(--cream);
+    outline: none;
+    transition: border-color 0.3s;
+    width: 100%;
+  }
+
+  .form-input::placeholder { color: var(--gray-mid); }
+  .form-input:focus { border-color: var(--blush); }
+  .form-textarea { resize: none; height: 5rem; }
+
+  .form-submit {
+    margin-top: 0.5rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: var(--blush-light);
+    border: none;
+    padding: 1rem 2rem;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    transition: background 0.3s;
+    align-self: flex-start;
+  }
+
+  .form-submit:hover { background: var(--cream); }
+
+  footer {
+    background: var(--ink);
+    border-top: 0.5px solid rgba(232, 196, 196, 0.1);
+    padding: 2.5rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.3em;
+    color: var(--blush-light);
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .footer-copy { font-size: 0.58rem; letter-spacing: 0.15em; color: var(--gray-mid); }
+
+  .footer-socials { display: flex; gap: 1.5rem; }
+
+  .footer-social {
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .footer-social:hover { color: var(--blush-light); }
+
+  /* Hamburger for mobile */
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+  }
+
+  .nav-hamburger span {
+    display: block;
+    width: 22px;
+    height: 0.5px;
+    background: var(--gray-light);
+    transition: all 0.3s;
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links, .nav-cta { display: none; }
+    .nav-hamburger { display: flex; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 7rem 2rem 4rem; }
+    .hero-right { display: none; }
+    .hero-stats-bar { position: relative; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .about-image-frame { aspect-ratio: 4/3; }
+    .services-header { grid-template-columns: 1fr; gap: 1.5rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+    .work-card-large { grid-column: span 1; aspect-ratio: 4/3; }
+    .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .container { padding: 0 1.5rem; }
+    footer { flex-direction: column; text-align: center; }
+    .brands-grid { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">HDE Agency</a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Work With Me</a>
+  <div class="nav-hamburger" onclick="this.classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Charlotte, NC &nbsp;·&nbsp; Est. 2020</p>
+    <h1 class="hero-name">Natalia<br><em>Castillo</em></h1>
+    <p class="hero-agency">HDE Agency</p>
+    <p class="hero-desc">
+      Strategic content creation, social media marketing, and creative direction —
+      built for brands that understand the difference between content and content that converts.
+    </p>
+    <div class="hero-actions">
+      <a href="#work" class="btn-primary">View Portfolio</a>
+      <a href="#contact" class="btn-secondary">Start a Project</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-image-area">
+      <!-- REPLACE: swap the placeholder div below with: <img src="your-photo.jpg" class="hero-photo" alt="Natalia Castillo"> -->
+      <div class="hero-image-placeholder">
+        <span class="hero-img-label">Add your photo here</span>
+        <span class="hero-img-label" style="font-size:0.5rem; opacity:0.5;">(see instructions below)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-stats-bar">
+    <div class="stat-cell">
+      <div class="stat-num">22M+</div>
+      <div class="stat-label">Total Views Across Brands</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num">100+</div>
+      <div class="stat-label">Brand Partnerships</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num">4+ Yrs</div>
+      <div class="stat-label">Full-Time Creator</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span class="marquee-item">UGC Content Creation <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Social Media Strategy <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Creative Direction <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Web Design <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Hotel &amp; Travel Content <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Photography <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Paid Collaborations <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Restaurant &amp; Lifestyle <span class="marquee-dot"></span></span>
+    <span class="marquee-item">UGC Content Creation <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Social Media Strategy <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Creative Direction <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Web Design <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Hotel &amp; Travel Content <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Photography <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Paid Collaborations <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Restaurant &amp; Lifestyle <span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image-frame">
+        <div class="frame-corner tl"></div>
+        <div class="frame-corner tr"></div>
+        <div class="frame-corner bl"></div>
+        <div class="frame-corner br"></div>
+        <!-- REPLACE: swap placeholder with: <img src="your-about-photo.jpg" class="about-photo" alt="Natalia Castillo"> -->
+        <span class="img-placeholder-text">About photo</span>
+      </div>
+      <div class="about-body">
+        <p class="section-label">About</p>
+        <h2 class="section-heading">The strategy<br>behind the <em>content</em></h2>
+        <p class="about-tagline">"Content without strategy is just noise. Strategy without content is invisible."</p>
+        <p class="about-text">
+          Natalia Castillo is a communications and marketing student, full-time UGC creator,
+          and founder of HDE Agency — based in Charlotte, NC. Since 2020, she has built brand
+          presences from the ground up across TikTok, Instagram, and Facebook, helping over
+          100 brands produce content that actually performs.
+        </p>
+        <p class="about-text">
+          Her work spans tech apps, lifestyle, hotel experiences, restaurants, beauty, and
+          social media strategy — with professional camera and lighting production at every step.
+          She doesn't just create content. She builds the systems that make it grow.
+        </p>
+        <div class="credential-list">
+          <div class="credential-item">Degree in Marketing &amp; Communications</div>
+          <div class="credential-item">Worked with Amazon, Hilton, Sephora, Notion, CapCut, Bible BFF &amp; 95+ more</div>
+          <div class="credential-item">22M+ total views generated across brand accounts</div>
+          <div class="credential-item">Started on YouTube at 15 — 3M+ views, 1.1M likes</div>
+          <div class="credential-item">19K+ TikTok — professional DSLR + studio lighting setup</div>
+        </div>
+        <div class="social-row">
+          <a href="https://www.tiktok.com/@nataliacastii" class="social-link" target="_blank" rel="noopener">TikTok</a>
+          <a href="https://www.instagram.com/nataliacastii" class="social-link" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.linkedin.com/in/natalia-castillo-8ab938303" class="social-link" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://snapchat.com/t/7COgJqvd" class="social-link" target="_blank" rel="noopener">Snapchat</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section class="brands-section" id="brands">
+  <div class="container">
+    <p class="section-label">Trusted By</p>
+    <h2 class="section-heading">100+ brands, <em>one standard</em></h2>
+    <div class="brands-grid">
+      <div class="brand-cell"><span class="brand-name">Amazon</span></div>
+      <div class="brand-cell"><span class="brand-name">Hilton</span></div>
+      <div class="brand-cell"><span class="brand-name">Sephora</span></div>
+      <div class="brand-cell"><span class="brand-name">Notion</span></div>
+      <div class="brand-cell"><span class="brand-name">CapCut</span></div>
+      <div class="brand-cell"><span class="brand-name">Bible BFF</span></div>
+      <div class="brand-cell"><span class="brand-name">Celsius</span></div>
+      <div class="brand-cell"><span class="brand-name">Gauth</span></div>
+      <div class="brand-cell"><span class="brand-name">Sprout</span></div>
+      <div class="brand-cell"><span class="brand-name">Magic Spoon</span></div>
+      <div class="brand-cell"><span class="brand-name">Royal Match</span></div>
+      <div class="brand-cell"><span class="brand-name">East Miami</span></div>
+      <div class="brand-cell"><span class="brand-name">The Belfry</span></div>
+      <div class="brand-cell"><span class="brand-name">Dr. Squatch</span></div>
+      <div class="brand-cell"><span class="brand-name">Motion</span></div>
+      <div class="brand-cell"><span class="brand-name">Fiveable</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section">
+  <div class="container">
+    <div class="stats-inner">
+      <div class="stat-block">
+        <div class="stat-big">87<em>%</em></div>
+        <div class="stat-desc">of brands use UGC to drive authentic engagement</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-big">4<em>×</em></div>
+        <div class="stat-desc">higher click-through rates from UGC vs standard ads</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-big">50<em>%</em></div>
+        <div class="stat-desc">drop in cost-per-click with strategic UGC content</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-big">9.8<em>×</em></div>
+        <div class="stat-desc">more impactful than influencer content at point of purchase</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="work-section" id="work">
+  <div class="container">
+    <p class="section-label">Portfolio</p>
+    <h2 class="section-heading">Selected <em>work</em></h2>
+    <div class="work-grid">
+      <!-- Each work-card href="" — add the link to your TikTok/IG/Google Drive folder -->
+      <a href="https://www.tiktok.com/@nataliacastii" target="_blank" rel="noopener" class="work-card work-card-large">
+        <div class="work-card-bg"><span class="work-card-bg-text">UGC</span></div>
+        <div class="work-card-overlay">
+          <span class="work-card-cat">Tech / Productivity Apps</span>
+          <h3 class="work-card-title">App Demos &amp; Conversion-Focused Content</h3>
+          <p class="work-card-sub">CapCut · Notion · Gauth · Motion · Sprout · Royal Match</p>
+        </div>
+      </a>
+      <a href="https://www.tiktok.com/@nataliacastii" target="_blank" rel="noopener" class="work-card">
+        <div class="work-card-bg"><span class="work-card-bg-text">HOTEL</span></div>
+        <div class="work-card-overlay">
+          <span class="work-card-cat">Travel &amp; Hospitality</span>
+          <h3 class="work-card-title">Hotel &amp; Experience Reviews</h3>
+          <p class="work-card-sub">Hilton · East Miami · The Belfry</p>
+        </div>
+      </a>
+      <a href="https://www.tiktok.com/@nataliacastii" target="_blank" rel="noopener" class="work-card">
+        <div class="work-card-bg"><span class="work-card-bg-text">BRAND</span></div>
+        <div class="work-card-overlay">
+          <span class="work-card-cat">Product &amp; E-Commerce</span>
+          <h3 class="work-card-title">Product UGC &amp; Unboxing</h3>
+          <p class="work-card-sub">Amazon · Dr. Squatch · Magic Spoon · Celsius</p>
+        </div>
+      </a>
+      <a href="https://www.instagram.com/nataliacastii" target="_blank" rel="noopener" class="work-card">
+        <div class="work-card-bg"><span class="work-card-bg-text">LOCAL</span></div>
+        <div class="work-card-overlay">
+          <span class="work-card-cat">Local Business &amp; Restaurants</span>
+          <h3 class="work-card-title">Restaurant &amp; Dining Content</h3>
+          <p class="work-card-sub">In-person shoots · Reels · Social strategy</p>
+        </div>
+      </a>
+      <a href="https://www.instagram.com/nataliacastii" target="_blank" rel="noopener" class="work-card">
+        <div class="work-card-bg"><span class="work-card-bg-text">PHOTO</span></div>
+        <div class="work-card-overlay">
+          <span class="work-card-cat">Photography</span>
+          <h3 class="work-card-title">Brand &amp; Lifestyle Photography</h3>
+          <p class="work-card-sub">DSLR · Studio lighting · Editorial</p>
+        </div>
+      </a>
+      <a href="https://bynataliacastillo.wixsite.com/bynatalia" target="_blank" rel="noopener" class="work-card">
+        <div class="work-card-bg"><span class="work-card-bg-text">WEB</span></div>
+        <div class="work-card-overlay">
+          <span class="work-card-cat">Web Design</span>
+          <h3 class="work-card-title">Brand Website Design</h3>
+          <p class="work-card-sub">Strategy · Visual identity · Build</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="container">
+    <div class="services-header">
+      <div>
+        <p class="section-label">Services</p>
+        <h2 class="section-heading">What <em>HDE Agency</em><br>delivers</h2>
+      </div>
+      <p class="services-intro">
+        From a single reel to a full brand social media system — every service is
+        built around strategy first, content second. No filler. No generic templates.
+        Everything is made for your brand specifically.
+      </p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <h3 class="service-title">UGC Content Creation</h3>
+        <p class="service-desc">Authentic, conversion-optimized short-form video content for TikTok, Instagram Reels, and Facebook. Shot with professional DSLR and studio lighting. Paid and organic ready.</p>
+        <div class="service-tags"><span class="tag">TikTok</span><span class="tag">Reels</span><span class="tag">Product</span><span class="tag">Lifestyle</span></div>
+      </div>
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <h3 class="service-title">Social Media Strategy &amp; Management</h3>
+        <p class="service-desc">Full social media management — content calendars, posting strategy, analytics reporting, and creative direction. Built for local businesses and brands that want real growth.</p>
+        <div class="service-tags"><span class="tag">Strategy</span><span class="tag">Scheduling</span><span class="tag">Analytics</span></div>
+      </div>
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <h3 class="service-title">Photography &amp; Creative Direction</h3>
+        <p class="service-desc">Professional brand and lifestyle photography. Product shoots, restaurant experiences, hotel content, and editorial-style imagery — all with intentional creative direction.</p>
+        <div class="service-tags"><span class="tag">DSLR</span><span class="tag">Editorial</span><span class="tag">Lifestyle</span></div>
+      </div>
+      <div class="service-card">
+        <div class="service-num">04</div>
+        <h3 class="service-title">Web Design</h3>
+        <p class="service-desc">Clean, branded websites and portfolio pages that reflect who you actually are. Strategy-informed layouts that convert visitors into clients.</p>
+        <div class="service-tags"><span class="tag">Design</span><span class="tag">Build</span><span class="tag">Brand</span></div>
+      </div>
+      <div class="service-card">
+        <div class="service-num">05</div>
+        <h3 class="service-title">Travel &amp; Hotel Content</h3>
+        <p class="service-desc">Cinematic, experience-driven content for hotels, resorts, and travel brands. PR reviews, full experience coverage, and content that makes people book.</p>
+        <div class="service-tags"><span class="tag">Travel</span><span class="tag">Hospitality</span><span class="tag">PR</span></div>
+      </div>
+      <div class="service-card">
+        <div class="service-num">06</div>
+        <h3 class="service-title">Restaurant &amp; Local Business</h3>
+        <p class="service-desc">In-person content creation for local restaurants, cafes, nail bars, spas, and boutiques. Free reel exchanges, ongoing content, and full social strategy packages.</p>
+        <div class="service-tags"><span class="tag">Local</span><span class="tag">Food</span><span class="tag">Beauty</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-left">
+        <p class="section-label">Contact</p>
+        <h2 class="section-heading">Let's build<br>something <em>real</em></h2>
+        <p class="contact-tagline">
+          Whether you're a brand looking for high-quality UGC, a local business ready to
+          take social media seriously, or a hotel wanting content that actually fills rooms —
+          this is where it starts.
+        </p>
+        <div class="contact-details">
+          <div class="contact-row">
+            <span class="contact-row-label">Location</span>
+            <span class="contact-row-val">Charlotte, NC Area</span>
+          </div>
+          <div class="contact-row">
+            <span class="contact-row-label">TikTok</span>
+            <a href="https://www.tiktok.com/@nataliacastii" class="contact-row-val" target="_blank" rel="noopener">@nataliacastii</a>
+          </div>
+          <div class="contact-row">
+            <span class="contact-row-label">Instagram</span>
+            <a href="https://www.instagram.com/nataliacastii" class="contact-row-val" target="_blank" rel="noopener">@nataliacastii</a>
+          </div>
+          <div class="contact-row">
+            <span class="contact-row-label">Email</span>
+            <!-- REPLACE: update with your real email -->
+            <a href="mailto:your@email.com" class="contact-row-val">your@email.com</a>
+          </div>
+        </div>
+      </div>
+      <form class="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <!-- To make the form work: go to formspree.io, create a free account, get your form ID and replace YOUR_FORM_ID above -->
+        <div class="form-field">
+          <label class="form-label" for="name">Name</label>
+          <input type="text" id="name" name="name" class="form-input" placeholder="Your name" required>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="brand">Brand / Company</label>
+          <input type="text" id="brand" name="brand" class="form-input" placeholder="Brand name">
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="email">Email</label>
+          <input type="email" id="email" name="email" class="form-input" placeholder="hello@brand.com" required>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="message">What are you looking for?</label>
+          <textarea id="message" name="message" class="form-input form-textarea" placeholder="UGC, social strategy, photography, web design..."></textarea>
+        </div>
+        <button type="submit" class="form-submit">Send Inquiry &rarr;</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a href="#home" class="footer-logo">HDE Agency</a>
+  <span class="footer-copy">&copy; 2025 Natalia Castillo &middot; HDE Agency &middot; Charlotte, NC</span>
+  <div class="footer-socials">
+    <a href="https://www.tiktok.com/@nataliacastii" class="footer-social" target="_blank" rel="noopener">TikTok</a>
+    <a href="https://www.instagram.com/nataliacastii" class="footer-social" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.linkedin.com/in/natalia-castillo-8ab938303" class="footer-social" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</footer>
+
+</body>
+</html>
